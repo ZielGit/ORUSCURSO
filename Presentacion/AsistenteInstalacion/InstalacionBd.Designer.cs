@@ -80,9 +80,6 @@
             this.Label6 = new System.Windows.Forms.Label();
             this.Label8 = new System.Windows.Forms.Label();
             this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.timer3 = new System.Windows.Forms.Timer(this.components);
-            this.timer4 = new System.Windows.Forms.Timer(this.components);
-            this.TimerCRARINI = new System.Windows.Forms.Timer(this.components);
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PictureBox7)).BeginInit();
             this.Panel2.SuspendLayout();
@@ -639,23 +636,8 @@
             // 
             // timer2
             // 
-            this.timer2.Interval = 10;
+            this.timer2.Interval = 1000;
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
-            // 
-            // timer3
-            // 
-            this.timer3.Interval = 10;
-            this.timer3.Tick += new System.EventHandler(this.timer3_Tick);
-            // 
-            // timer4
-            // 
-            this.timer4.Interval = 10;
-            this.timer4.Tick += new System.EventHandler(this.timer4_Tick);
-            // 
-            // TimerCRARINI
-            // 
-            this.TimerCRARINI.Interval = 10;
-            this.TimerCRARINI.Tick += new System.EventHandler(this.TimerCRARINI_Tick);
             // 
             // InstalacionBd
             // 
@@ -746,8 +728,5 @@
         internal System.Windows.Forms.Label Label6;
         internal System.Windows.Forms.Label Label8;
         private System.Windows.Forms.Timer timer2;
-        private System.Windows.Forms.Timer timer3;
-        private System.Windows.Forms.Timer timer4;
-        private System.Windows.Forms.Timer TimerCRARINI;
     }
 }
