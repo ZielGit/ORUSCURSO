@@ -51,12 +51,14 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-    <Reference Include="Telerik.Reporting, Version=13.0.19.116, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
-      <SpecificVersion>True</SpecificVersion>
-    </Reference>
-    <Reference Include="Telerik.ReportViewer.WinForms, Version=13.0.19.116, Culture=neutral, PublicKeyToken=a9d7983dfcc261be">
-      <SpecificVersion>True</SpecificVersion>
-    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms">
+      <Version>150.1652.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.SqlServer.Types">
+      <Version>14.0.314.76</Version>
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Datos\CONEXIONMAESTRA.cs" />
@@ -77,6 +79,7 @@
     <Compile Include="Logica\Lpermisos.cs" />
     <Compile Include="Logica\Lpersonal.cs" />
     <Compile Include="Logica\Lusuarios.cs" />
+    <Compile Include="Logica\Monedas.cs" />
     <Compile Include="Presentacion\AsistenteInstalacion\ConexionRemota.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -137,12 +140,7 @@
     <Compile Include="Presentacion\Preplanilla.Designer.cs">
       <DependentUpon>Preplanilla.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentacion\Reportes\ReportAsistencias.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Presentacion\Reportes\ReportAsistencias.Designer.cs">
-      <DependentUpon>ReportAsistencias.cs</DependentUpon>
-    </Compile>
+    <Compile Include="Presentacion\Reportes\ReportAsistencias.cs" />
     <Compile Include="Presentacion\TomarAsistencias.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -181,13 +179,10 @@
     <EmbeddedResource Include="Presentacion\Preplanilla.resx">
       <DependentUpon>Preplanilla.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentacion\Reportes\ReportAsistencias.resx">
-      <DependentUpon>ReportAsistencias.cs</DependentUpon>
-    </EmbeddedResource>
+    <EmbeddedResource Include="Presentacion\Reportes\ReportAsistencias.rdlc" />
     <EmbeddedResource Include="Presentacion\TomarAsistencias.resx">
       <DependentUpon>TomarAsistencias.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -199,6 +194,7 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <None Include="app.config" />
+    <None Include="script.sql" />
     <None Include="orus369.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

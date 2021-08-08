@@ -35,7 +35,7 @@
             this.Label7 = new System.Windows.Forms.Label();
             this.txtdesde = new System.Windows.Forms.DateTimePicker();
             this.txthasta = new System.Windows.Forms.DateTimePicker();
-            this.reportViewer1 = new Telerik.ReportViewer.WinForms.ReportViewer();
+            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.Panel5.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -125,13 +125,11 @@
             // 
             // reportViewer1
             // 
-            this.reportViewer1.AccessibilityKeyMap = null;
             this.reportViewer1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.reportViewer1.Location = new System.Drawing.Point(0, 81);
             this.reportViewer1.Name = "reportViewer1";
             this.reportViewer1.Size = new System.Drawing.Size(922, 436);
             this.reportViewer1.TabIndex = 612;
-            this.reportViewer1.ViewMode = Telerik.ReportViewer.WinForms.ViewMode.PrintPreview;
             // 
             // Preplanilla
             // 
@@ -157,6 +155,6 @@
         internal System.Windows.Forms.Label Label7;
         internal System.Windows.Forms.DateTimePicker txtdesde;
         internal System.Windows.Forms.DateTimePicker txthasta;
-        private Telerik.ReportViewer.WinForms.ReportViewer reportViewer1;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
     }
 }

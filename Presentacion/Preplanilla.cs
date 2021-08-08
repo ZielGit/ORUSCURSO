@@ -8,6 +8,7 @@ using System.Text;
 using System.Windows.Forms;
 using ORUSCURSO.Datos;
 using System.Globalization;
+using Microsoft.Reporting.WinForms;
 
 namespace ORUSCURSO.Presentacion
 {
@@ -24,15 +25,16 @@ namespace ORUSCURSO.Presentacion
         }
         private void ReporteAsistencias()
         {
-            Reportes.ReportAsistencias rpt = new Reportes.ReportAsistencias();
             DataTable dt = new DataTable();
             Dasistencias funcion = new Dasistencias();
-            funcion.mostrar_asistencias_diarias(ref dt, txtdesde.Value, txthasta.Value,Convert.ToInt32( lblnumerosemana.Text));
-            rpt.DataSource = dt;
-            rpt.table1.DataSource = dt;
-          
-
-            reportViewer1.Report = rpt;
+            int semana = Convert.ToInt32(lblnumerosemana.Text);
+            funcion.mostrar_asistencias_diarias(ref dt, txtdesde.Value, txthasta.Value, semana);
+            if (dt.Columns.Count == 0)
+            {
+                return; // La consulta falló y ya se mostró el error
+            }
+            Reportes.ReportAsistencias.Cargar(reportViewer1.LocalReport, dt, txtdesde.Value, txthasta.Value, semana);
+            reportViewer1.SetDisplayMode(DisplayMode.PrintLayout);
             reportViewer1.RefreshReport();
         }
 
