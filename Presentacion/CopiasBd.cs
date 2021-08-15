@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -19,7 +20,9 @@ namespace ORUSCURSO.Presentacion
         {
             InitializeComponent();
         }
+
         string ruta;
+        string carpetaDestino;
         string txtsoftware = "Orus369";
         string Base_De_datos = "ORUS369";
         private Thread Hilo;
@@ -29,6 +32,7 @@ namespace ORUSCURSO.Presentacion
         {
             mostrarRuta();
         }
+
         private void mostrarRuta()
         {
             DcopiasBd funcion = new DcopiasBd();
@@ -40,10 +44,13 @@ namespace ORUSCURSO.Presentacion
         {
             GenerarCopia();
         }
+
         private void GenerarCopia()
         {
-            if(!string.IsNullOrEmpty(txtRuta.Text))
+            if(Directory.Exists(txtRuta.Text) && Path.IsPathRooted(txtRuta.Text))
             {
+                carpetaDestino = txtRuta.Text;
+                acaba = false;
                 Hilo = new Thread(new ThreadStart(ejecucion));
                 Hilo.Start();
                 timer1.Start();
@@ -55,33 +62,16 @@ namespace ORUSCURSO.Presentacion
                 txtRuta.Focus();
             }
         }
+
         private void ejecucion()
         {
-            string miCarpeta = "Copias_de_Seguridad_de_" + txtsoftware;
-            if (System.IO.Directory.Exists(txtRuta.Text + miCarpeta))
-            {
-
-            }
-            else
-            {
-                System.IO.Directory.CreateDirectory(txtRuta.Text + miCarpeta);
-            }
-            string ruta_completa = txtRuta.Text + miCarpeta;
-            string SubCarpeta= ruta_completa+@"\Respaldo_al_"+DateTime.Now.Day +"_"+ (DateTime.Now.Month)+"_"+ DateTime.Now.Year+"_" + DateTime.Now.Hour + "_" + DateTime.Now.Minute;
             try
             {
-                System.IO.Directory.CreateDirectory(System.IO.Path.Combine(ruta_completa, SubCarpeta));
-
-            }
-            catch (Exception)
-            {
-
-            }
-            try
-            {
-                string v_nombre_respaldo = Base_De_datos + ".bak";
+                string subCarpeta = Path.Combine(carpetaDestino, "Copias_de_Seguridad_de_" + txtsoftware, "Respaldo_al_" + DateTime.Now.ToString("d_M_yyyy_H_m"));
+                Directory.CreateDirectory(subCarpeta);
                 CONEXIONMAESTRA.abrir();
-                SqlCommand cmd = new SqlCommand("BACKUP DATABASE " + Base_De_datos + " TO DISK = '" + SubCarpeta + @"\" + v_nombre_respaldo + "'", CONEXIONMAESTRA.conectar);
+                SqlCommand cmd = new SqlCommand("BACKUP DATABASE " + Base_De_datos + " TO DISK = @ruta", CONEXIONMAESTRA.conectar);
+                cmd.Parameters.AddWithValue("@ruta", Path.Combine(subCarpeta, Base_De_datos + ".bak"));
                 cmd.ExecuteNonQuery();
                 acaba = true;
 
@@ -93,10 +83,12 @@ namespace ORUSCURSO.Presentacion
 
             }
         }
+
         private void Label2_Click(object sender, EventArgs e)
         {
             ObtenerRuta();
         }
+
         private void ObtenerRuta()
         {
             if (folderBrowserDialog1.ShowDialog() == DialogResult.OK)
@@ -119,6 +111,7 @@ namespace ORUSCURSO.Presentacion
 
             }
         }
+
         private void editarRespaldos()
         {
             Lcopiasbd parametros = new Lcopiasbd();
