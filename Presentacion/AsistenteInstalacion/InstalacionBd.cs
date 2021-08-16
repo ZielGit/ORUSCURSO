@@ -9,7 +9,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml;
 using ORUSCURSO.Logica;
 
 namespace ORUSCURSO.Presentacion.AsistenteInstalacion
@@ -27,7 +26,6 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
         private const int IntentosConexion = 20;
         private const int EsperaEntreIntentosMs = 10000;
 
-        private readonly AES aes = new AES();
         private readonly Stopwatch reloj = new Stopwatch();
         private string nombre_del_equipo_usuario;
         private string ultimoErrorConexion = "";
@@ -223,7 +221,7 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
 
         private void Finalizar(string cadenaConexion)
         {
-            SavetoXML(aes.Encrypt(cadenaConexion, Desencryptacion.appPwdUnique, 256));
+            Desencryptacion.GuardarConexion(cadenaConexion);
             if (cerrado)
             {
                 return;
@@ -301,19 +299,6 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
                 }
             }
             return errores;
-        }
-
-        private void SavetoXML(object dbcnString)
-        {
-            XmlDocument doc = new XmlDocument();
-            doc.Load("ConnectionString.xml");
-            XmlElement root = doc.DocumentElement;
-            root.Attributes[0].Value = Convert.ToString(dbcnString);
-            using (XmlTextWriter writer = new XmlTextWriter("ConnectionString.xml", null))
-            {
-                writer.Formatting = Formatting.Indented;
-                doc.Save(writer);
-            }
         }
 
         private async void btnInstalarServidor_Click(object sender, EventArgs e)
