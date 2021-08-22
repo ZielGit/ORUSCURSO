@@ -18,14 +18,23 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
         {
             InitializeComponent();
         }
+
         int idusuario;
+
         private void ToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtnombre.Text))
             {
                 if (!string.IsNullOrEmpty(TXTCONTRASEÑA.Text))
                 {
-                    if (TXTCONTRASEÑA.Text == txtconfirmarcontraseña.Text)
+                    // El inicio de sesión solo tiene un teclado numérico
+                    if (!TXTCONTRASEÑA.Text.All(c => c >= '0' && c <= '9'))
+                    {
+                        MessageBox.Show("La contraseña debe tener solo números (máximo 6)", "Contraseña no válida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        TXTCONTRASEÑA.Focus();
+                        TXTCONTRASEÑA.SelectAll();
+                    }
+                    else if (TXTCONTRASEÑA.Text == txtconfirmarcontraseña.Text)
                     {
                         insertarUsuarioDefecto();
                             
@@ -45,6 +54,7 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
                 MessageBox.Show("Falta ingresar el Nombre", "Datos incompletos", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
         private void insertarUsuarioDefecto()
         {
             Lusuarios parametros = new Lusuarios();
@@ -63,16 +73,19 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
                 insertarPermisos();
             }
         }
+
         private void InsertarcopiasBd()
         {
             DcopiasBd funcion = new DcopiasBd();
             funcion.InsertarCopiasBd();
         }
+
         private void ObtenerIdUsuario()
         {
             Dusuarios funcion = new Dusuarios();
             funcion.ObtenerIdUsuario(ref idusuario, TXTUSUARIO.Text);
         }
+
         private void insertarPermisos()
         {
             DataTable dt = new DataTable();
@@ -94,6 +107,7 @@ namespace ORUSCURSO.Presentacion.AsistenteInstalacion
             frm.ShowDialog();
 
         }
+
         private void Insertar_Modulos()
         {
             Lmodulos parametros = new Lmodulos();
