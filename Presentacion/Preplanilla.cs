@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using ORUSCURSO.Datos;
-using System.Globalization;
 using Microsoft.Reporting.WinForms;
 
 namespace ORUSCURSO.Presentacion
@@ -23,6 +22,7 @@ namespace ORUSCURSO.Presentacion
         {
             calcular_numero_de_semana();
         }
+
         private void ReporteAsistencias()
         {
             DataTable dt = new DataTable();
@@ -43,10 +43,13 @@ namespace ORUSCURSO.Presentacion
             calcular_numero_de_semana();
             ReporteAsistencias();
         }
+
         private  void calcular_numero_de_semana()
         {
-            DateTime v2 = txthasta.Value;
-            lblnumerosemana.Text = CultureInfo.CurrentUICulture.Calendar.GetWeekOfYear(v2, CalendarWeekRule.FirstDay, v2.DayOfWeek).ToString();
+            // Semana ISO 8601: de lunes a domingo, y pertenece al año en el que cae su jueves
+            DateTime hasta = txthasta.Value.Date;
+            DateTime jueves = hasta.AddDays(3 - ((int)hasta.DayOfWeek + 6) % 7);
+            lblnumerosemana.Text = ((jueves.DayOfYear - 1) / 7 + 1).ToString();
         }
 
         private void txthasta_ValueChanged(object sender, EventArgs e)
