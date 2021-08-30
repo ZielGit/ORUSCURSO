@@ -102,8 +102,11 @@ namespace ORUSCURSO.Datos
 				try
 				{
 					SqlConnection.ClearAllPools();
+					// La copia a NUL no guarda nada: lee toda la base restaurada y falla si tiene páginas dañadas.
+					// VERIFYONLY no las detecta en copias hechas sin CHECKSUM
 					EjecutarConRuta(cnn, "ALTER DATABASE [" + baseDatos + "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; " +
 						"RESTORE DATABASE [" + baseDatos + "] FROM DISK = @ruta WITH FILE = " + posicion + ", REPLACE" + mover + "; " +
+						"BACKUP DATABASE [" + baseDatos + "] TO DISK = N'NUL' WITH COPY_ONLY, CHECKSUM; " +
 						"ALTER DATABASE [" + baseDatos + "] SET MULTI_USER", ruta);
 				}
 				catch (Exception ex)
@@ -215,17 +218,10 @@ namespace ORUSCURSO.Datos
 				using (SqlConnection cnn = new SqlConnection(cadenaMaster))
 				{
 					cnn.Open();
-					string estado;
-					using (SqlCommand cmd = new SqlCommand("SELECT state_desc FROM sys.databases WHERE name = @nombre", cnn))
-					{
-						cmd.Parameters.AddWithValue("@nombre", baseDatos);
-						estado = Convert.ToString(cmd.ExecuteScalar());
-					}
-					// Si sigue en línea, la restauración falló antes de sobrescribirla
-					if (estado != "ONLINE")
-					{
-						EjecutarConRuta(cnn, "RESTORE DATABASE [" + baseDatos + "] FROM DISK = @ruta WITH REPLACE", copiaPrevia);
-					}
+					// Aunque la base siga en línea, puede tener ya los datos del archivo que falló: siempre se vuelve a la copia previa
+					SqlConnection.ClearAllPools();
+					EjecutarConRuta(cnn, "IF DATABASEPROPERTYEX(N'" + baseDatos + "', 'Status') = 'ONLINE' ALTER DATABASE [" + baseDatos + "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; " +
+						"RESTORE DATABASE [" + baseDatos + "] FROM DISK = @ruta WITH REPLACE", copiaPrevia);
 					using (SqlCommand cmd = new SqlCommand("ALTER DATABASE [" + baseDatos + "] SET MULTI_USER", cnn))
 					{
 						cmd.ExecuteNonQuery();

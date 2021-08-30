@@ -27,7 +27,7 @@ Aplicación de escritorio para Windows que registra la entrada y salida del pers
 
 ## Requisitos
 
-- Windows 10 u 11 y permisos de administrador (la aplicación los pide al abrirse).
+- Windows 8.1 o 10 y permisos de administrador (la aplicación los pide al abrirse).
 - Visual Studio 2022 o posterior, con la carga de trabajo **Desarrollo de escritorio de .NET**.
 - SQL Server Express con la instancia `SQLEXPRESS`.
 - Internet la primera vez que se compila, para descargar los paquetes NuGet.
@@ -74,7 +74,7 @@ Si usas un puerto fijo, escribe la IP y el puerto separados por una coma: `192.1
 3. Consulta el reporte en **Pre planilla**, eligiendo las fechas.
 4. Crea copias de seguridad en **Respaldos**. El servicio de SQL Server necesita permiso de escritura en la carpeta elegida.
 
-> **Restaurar Bd** reemplaza la base actual por la copia. Solo funciona en la computadora principal. Antes valida el archivo y guarda una copia de los datos actuales (`ORUS369_antes_de_restaurar_...bak`) en la carpeta de respaldos de SQL Server. Esas copias no se borran solas.
+> **Restaurar Bd** reemplaza la base actual por la copia. Solo funciona en la computadora principal. Antes valida el archivo y guarda una copia de los datos actuales (`ORUS369_antes_de_restaurar_...bak`) en la carpeta de respaldos de SQL Server. Si algo falla, recupera esos datos. Esas copias no se borran solas.
 
 ## Estructura del proyecto
 
